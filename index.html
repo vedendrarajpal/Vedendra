@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedendra Raj Pal — IT Systems Administrator</title>
+<meta name="description" content="Vedendra Raj Pal — IT Systems Administrator specializing in infrastructure that endures. Portfolio for heritage & public institution IT roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory: #F6EFE1;
+    --ivory-deep: #EFE4CE;
+    --sandstone: #C1694F;
+    --sandstone-deep: #A2503A;
+    --indigo: #16324A;
+    --indigo-deep: #0E2233;
+    --gold: #C69A3C;
+    --gold-soft: #DDBE73;
+    --ink: #2A211B;
+    --ink-soft: #5A4E44;
+    --maroon: #7A2E28;
+    --line: rgba(42,33,27,0.14);
+
+    --display: 'Cormorant Garamond', serif;
+    --body: 'Jost', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  body{
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--body);
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.5;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(42,33,27,0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  section{ position:relative; z-index:1; }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size:0.7rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color: var(--sandstone-deep);
+  }
+
+  h1,h2,h3{ font-family: var(--display); font-weight:600; color: var(--indigo); }
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- Jali texture band ---------- */
+  .jali-band{
+    height:14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M14 0 L21 7 L14 14 L7 7 Z' fill='none' stroke='%23C69A3C' stroke-width='1' opacity='0.55'/%3E%3C/svg%3E");
+    background-repeat:repeat-x;
+    background-position:center;
+  }
+
+  /* ---------- Scalloped arch divider ---------- */
+  .scallop{
+    width:100%;
+    height:26px;
+    display:block;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background: rgba(246,239,225,0.9);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    max-width:1080px; margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family: var(--display); font-weight:700; font-size:1.25rem; color:var(--indigo);
+    letter-spacing:0.02em;
+  }
+  .brand span{ color:var(--sandstone); }
+  .navlinks{ display:flex; gap:36px; list-style:none; }
+  .navlinks a{
+    font-family: var(--mono); font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+    color: var(--ink-soft);
+    position:relative;
+    padding-bottom:4px;
+  }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--sandstone);
+    transition:width 0.25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  .navlinks a:hover{ color:var(--indigo); }
+  .navtoggle{ display:none; background:none; border:none; color:var(--indigo); font-size:1.4rem; cursor:pointer; }
+
+  @media (max-width: 760px){
+    .navlinks{
+      position:absolute; top:100%; left:0; right:0;
+      background: var(--ivory); flex-direction:column; gap:0;
+      max-height:0; overflow:hidden; transition:max-height 0.3s ease;
+      border-bottom:1px solid var(--line);
+    }
+    .navlinks.open{ max-height:320px; }
+    .navlinks a{ padding:16px 32px; display:block; border-top:1px solid var(--line); }
+    .navtoggle{ display:block; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:168px 0 100px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:860px){
+    .hero{ grid-template-columns:1fr; padding:140px 0 60px; }
+    .hero-arch{ order:-1; max-width:280px; margin:0 auto 20px; }
+  }
+
+  .hero h1{
+    font-size: clamp(2.6rem, 5vw, 4.1rem);
+    line-height:1.05;
+    margin:14px 0 20px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--sandstone);
+  }
+  .hero p.lede{
+    font-size:1.08rem; color:var(--ink-soft); max-width:46ch; margin-bottom:30px;
+  }
+  .hero-cta{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 26px; font-family:var(--mono); font-size:0.72rem;
+    letter-spacing:0.12em; text-transform:uppercase;
+    border:1px solid var(--indigo); color:var(--indigo);
+    transition: all 0.25s ease;
+  }
+  .btn.solid{ background:var(--indigo); color:var(--ivory); }
+  .btn.solid:hover{ background:var(--indigo-deep); }
+  .btn:not(.solid):hover{ background:var(--indigo); color:var(--ivory); }
+
+  .hero-arch{ position:relative; }
+  .hero-arch svg{ width:100%; height:auto; }
+
+  /* ---------- Section headers ---------- */
+  .section-head{ text-align:center; max-width:640px; margin:0 auto 56px; }
+  .section-head h2{ font-size:2.4rem; margin:10px 0 14px; }
+  .section-head p{ color:var(--ink-soft); }
+
+  section.panel{ padding:96px 0; }
+  section.panel.alt{ background: var(--ivory-deep); }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 0.7fr 1.3fr; gap:56px; align-items:start;
+  }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-grid blockquote{
+    font-family:var(--display); font-style:italic; font-size:1.5rem; color:var(--indigo);
+    border-left:2px solid var(--gold); padding-left:22px; line-height:1.4;
+  }
+  .about-grid .about-body p{ margin-bottom:16px; color:var(--ink-soft); }
+  .about-body strong{ color:var(--ink); font-weight:500; }
+
+  /* ---------- Timeline (Experience) ---------- */
+  .timeline{ position:relative; padding-left:38px; }
+  .timeline::before{
+    content:""; position:absolute; left:8px; top:6px; bottom:6px; width:1px;
+    background: repeating-linear-gradient(to bottom, var(--gold) 0 6px, transparent 6px 12px);
+  }
+  .tl-item{ position:relative; padding-bottom:56px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-38px; top:4px; width:17px; height:17px;
+    border-radius:50% 50% 50% 0; border:2px solid var(--sandstone); background:var(--ivory);
+    transform:rotate(45deg);
+  }
+  .tl-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; }
+  .tl-role{ font-family:var(--display); font-size:1.5rem; color:var(--indigo); font-weight:600; }
+  .tl-org{ color:var(--sandstone-deep); font-size:0.98rem; }
+  .tl-date{ font-family:var(--mono); font-size:0.72rem; letter-spacing:0.08em; color:var(--ink-soft); text-transform:uppercase; white-space:nowrap; }
+  .tl-item ul{ margin-top:10px; padding-left:20px; color:var(--ink-soft); }
+  .tl-item li{ margin-bottom:7px; }
+  .tl-item li::marker{ color:var(--gold); }
+
+  /* ---------- Skills as chambers ---------- */
+  .chambers{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:26px;
+  }
+  .chamber{
+    background: var(--ivory);
+    border:1px solid var(--line);
+    border-top:none;
+    border-radius: 90px 90px 8px 8px;
+    padding:42px 24px 26px;
+    text-align:center;
+    position:relative;
+  }
+  .chamber::before{
+    content:""; position:absolute; top:-1px; left:-1px; right:-1px; height:60px;
+    border:1px solid var(--gold);
+    border-bottom:none;
+    border-radius:90px 90px 0 0;
+    pointer-events:none;
+  }
+  .chamber-icon{ font-family:var(--display); font-size:1.7rem; color:var(--gold); margin-bottom:8px; }
+  .chamber h3{ font-size:1.2rem; margin-bottom:12px; }
+  .chamber p{ font-size:0.88rem; color:var(--ink-soft); line-height:1.65; }
+
+  /* ---------- Projects ---------- */
+  .projects{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; }
+  .project-card{
+    border:1px solid var(--line); padding:30px 26px; background:var(--ivory);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .project-card:hover{ border-color:var(--sandstone); transform:translateY(-3px); }
+  .project-card .eyebrow{ margin-bottom:10px; display:block; }
+  .project-card h3{ font-size:1.4rem; margin-bottom:10px; }
+  .project-card p{ color:var(--ink-soft); font-size:0.95rem; }
+
+  /* ---------- Certifications & Education ---------- */
+  .split-two{ display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+  @media (max-width:760px){ .split-two{ grid-template-columns:1fr; } }
+  .cert-list{ list-style:none; }
+  .cert-list li{
+    display:flex; gap:14px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .cert-list li:first-child{ padding-top:0; }
+  .cert-mark{ color:var(--gold); font-family:var(--display); font-size:1.3rem; line-height:1; }
+  .cert-text strong{ display:block; color:var(--indigo); font-weight:500; }
+  .cert-text span{ font-size:0.85rem; color:var(--ink-soft); }
+
+  .edu-item{ padding:16px 0; border-bottom:1px solid var(--line); }
+  .edu-item:first-child{ padding-top:0; }
+  .edu-item strong{ display:block; color:var(--indigo); font-weight:500; font-family:var(--display); font-size:1.15rem; }
+  .edu-item span{ font-size:0.88rem; color:var(--ink-soft); }
+
+  /* ---------- Contact / Gate ---------- */
+  .gate{
+    background: var(--indigo);
+    color: var(--ivory);
+    padding:110px 0 90px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .gate::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23C69A3C' stroke-width='0.6' opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Ccircle cx='30' cy='30' r='9'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:60px 60px;
+  }
+  .gate-inner{ position:relative; z-index:1; }
+  .gate .eyebrow{ color:var(--gold-soft); }
+  .gate h2{ color:var(--ivory); font-size:2.6rem; margin:14px 0 18px; }
+  .gate p{ color:rgba(246,239,225,0.75); max-width:52ch; margin:0 auto 36px; }
+  .gate-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-bottom:44px; }
+  .gate .btn{ border-color:var(--gold); color:var(--ivory); }
+  .gate .btn:hover{ background:var(--gold); color:var(--indigo-deep); }
+  .contact-grid{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:40px;
+    font-family:var(--mono); font-size:0.85rem; color:rgba(246,239,225,0.85);
+  }
+  .contact-grid a:hover{ color:var(--gold-soft); }
+
+  footer{
+    text-align:center; padding:28px 0; background:var(--indigo-deep); color:rgba(246,239,225,0.5);
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.06em;
+  }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="brand">V<span>·</span>R<span>·</span>P</a>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="navtoggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">IT Systems Administrator · Jaipur</p>
+      <h1>Infrastructure built to <em>outlast</em> the moment.</h1>
+      <p class="lede">I keep servers, networks, and support desks running the way old buildings are kept standing — through steady maintenance, careful documentation, and knowing every corridor of the system by hand. RHCSA-certified, currently administering production infrastructure at Avyukta Intellicall.</p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn solid">View Experience</a>
+        <a href="#contact" class="btn">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-arch">
+      <svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="jaliPattern" width="26" height="26" patternUnits="userSpaceOnUse">
+            <path d="M13 0 L26 13 L13 26 L0 13 Z" fill="none" stroke="#C69A3C" stroke-width="0.7" opacity="0.5"/>
+          </pattern>
+        </defs>
+        <!-- cusped arch outline -->
+        <path d="M30 470 V210
+                 C30 140 55 95 90 70
+                 C110 50 130 40 150 35
+                 C165 20 185 12 200 12
+                 C215 12 235 20 250 35
+                 C270 40 290 50 310 70
+                 C345 95 370 140 370 210
+                 V470 Z"
+              fill="var(--indigo)" stroke="var(--gold)" stroke-width="2.5"/>
+        <path d="M30 470 V210
+                 C30 140 55 95 90 70
+                 C110 50 130 40 150 35
+                 C165 20 185 12 200 12
+                 C215 12 235 20 250 35
+                 C270 40 290 50 310 70
+                 C345 95 370 140 370 210
+                 V470 Z"
+              fill="url(#jaliPattern)" opacity="0.5"/>
+        <!-- inner frame line -->
+        <path d="M50 465 V215
+                 C50 150 72 108 102 85
+                 C120 67 138 58 155 53
+                 C168 40 185 32 200 32
+                 C215 32 232 40 245 53
+                 C262 58 280 67 298 85
+                 C328 108 350 150 350 215
+                 V465"
+              fill="none" stroke="var(--gold-soft)" stroke-width="1" opacity="0.6"/>
+        <text x="200" y="220" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="56" font-weight="600" fill="#F6EFE1">Vedendra</text>
+        <text x="200" y="255" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="3" fill="#DDBE73">SYS · ADMIN</text>
+        <line x1="120" y1="285" x2="280" y2="285" stroke="#C69A3C" stroke-width="1" opacity="0.6"/>
+        <text x="200" y="320" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.5" fill="#F6EFE1" opacity="0.75">RHEL · AWS · NETWORKS</text>
+        <text x="200" y="345" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.5" fill="#F6EFE1" opacity="0.75">SECURITY · SUPPORT</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jali-band"></div>
+
+  <!-- ABOUT -->
+  <section class="panel" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <p class="eyebrow">About</p>
+        <blockquote>"Every system, like every heritage building, needs someone who checks the joints before they fail."</blockquote>
+      </div>
+      <div class="about-body reveal">
+        <h2 style="font-size:2rem; margin-bottom:18px;">A steady hand for critical systems</h2>
+        <p>I'm <strong>Vedendra Raj Pal</strong>, an RHCSA-certified IT professional based in Jaipur, currently working as a Linux &amp; DevOps Engineer at Avyukta Intellicall, where I administer RHEL production servers supporting mission-critical services with 99%+ uptime.</p>
+        <p>My work sits at the intersection of <strong>systems administration</strong>, <strong>network infrastructure</strong>, and <strong>first-line technical support</strong> — diagnosing hardware and connectivity issues, hardening systems with SELinux and firewalld, and keeping clear documentation so nothing depends on memory alone.</p>
+        <p>I'm drawn to environments where reliability actually matters to the people who depend on it — which is exactly why I'd welcome the chance to bring that discipline to an institution that has spent centuries getting reliability right.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="panel alt" id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Experience</p>
+        <h2>Where I've kept things running</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-head">
+            <div>
+              <div class="tl-role">Linux &amp; DevOps Engineer</div>
+              <div class="tl-org">Avyukta Intellicall, Jaipur</div>
+            </div>
+            <div class="tl-date">Oct 2025 — Present</div>
+          </div>
+          <ul>
+            <li>Administer RHEL production servers supporting mission-critical services with 99%+ uptime, including proactive log analysis, performance tuning, and issue troubleshooting.</li>
+            <li>Provide first-line technical support and system maintenance for production infrastructure; diagnose and resolve hardware, software, and connectivity issues.</li>
+            <li>Coordinate with vendors and service partners on infrastructure needs; maintain system documentation, SOPs, and IT inventory.</li>
+            <li>Enforce security hardening across systems: SELinux policies, firewalld rules, and RBAC-based access control.</li>
+            <li>Deployed and maintained the VICIdial telephony stack (MySQL, HTTPD, Asterisk), including SIP trunking and dial plans.</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-head">
+            <div>
+              <div class="tl-role">DevOps &amp; Cloud Trainee</div>
+              <div class="tl-org">GRRAS Solutions Pvt. Ltd., Jaipur</div>
+            </div>
+            <div class="tl-date">Oct 2024 — Jun 2025</div>
+          </div>
+          <ul>
+            <li>Built and maintained an end-to-end deployment pipeline (Jenkins + GitHub Webhooks + AWS EC2).</li>
+            <li>Provisioned and administered AWS infrastructure (EC2, S3, IAM); configured access policies and hosted static websites.</li>
+            <li>Containerized applications using Docker with bridge networking and multi-container configuration.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="panel" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Skills</p>
+        <h2>Five chambers of the practice</h2>
+        <p>Each area kept in working order, the way a palace keeps its wings.</p>
+      </div>
+      <div class="chambers">
+        <div class="chamber reveal">
+          <div class="chamber-icon">⌂</div>
+          <h3>IT Support &amp; Ops</h3>
+          <p>Hardware/software troubleshooting, vendor coordination, IT inventory &amp; documentation, helpdesk support, deployment pipelines.</p>
+        </div>
+        <div class="chamber reveal">
+          <div class="chamber-icon">◈</div>
+          <h3>Systems Administration</h3>
+          <p>RHEL, CentOS, Ubuntu, Windows, LVM, log analysis, system documentation &amp; SOPs.</p>
+        </div>
+        <div class="chamber reveal">
+          <div class="chamber-icon">▤</div>
+          <h3>Networking &amp; Security</h3>
+          <p>TCP/IP, routers, switches, firewalls, firewalld, SELinux, RBAC, access management, security hardening.</p>
+        </div>
+        <div class="chamber reveal">
+          <div class="chamber-icon">☁</div>
+          <h3>Cloud &amp; DevOps</h3>
+          <p>AWS (EC2, S3, IAM), Docker, Jenkins, GitHub Webhooks, Kubernetes (basic).</p>
+        </div>
+        <div class="chamber reveal">
+          <div class="chamber-icon">✎</div>
+          <h3>Scripting &amp; Data</h3>
+          <p>Shell scripting, Python, Git/GitHub, Bash, REST APIs, Apache HTTPD, NFS, MySQL, SQLite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="panel alt" id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Projects</p>
+        <h2>Built and maintained</h2>
+      </div>
+      <div class="projects">
+        <div class="project-card reveal">
+          <span class="eyebrow">Jenkins · GitHub Webhooks · AWS EC2 · Apache HTTPD</span>
+          <h3>CI/CD &amp; Infrastructure Pipeline</h3>
+          <p>Automated deployment from GitHub push to a live AWS web server via an SSH-based Jenkins pipeline, reducing manual deployment effort and downtime.</p>
+        </div>
+        <div class="project-card reveal">
+          <span class="eyebrow">Linux · Docker · AWS</span>
+          <h3>Two-Tier Docker Application</h3>
+          <p>Deployed and managed a two-tier application using Docker containers with custom bridge networking and volume/data management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section class="panel" id="credentials">
+    <div class="wrap split-two">
+      <div class="reveal">
+        <p class="eyebrow">Certifications</p>
+        <h2 style="font-size:1.9rem; margin:10px 0 26px;">Marks of the trade</h2>
+        <ul class="cert-list">
+          <li>
+            <span class="cert-mark">✦</span>
+            <div class="cert-text"><strong>Red Hat Certified System Administrator (RHCSA)</strong><span>Red Hat</span></div>
+          </li>
+          <li>
+            <span class="cert-mark">✦</span>
+            <div class="cert-text"><strong>Spoken Tutorial: HTML &amp; Linux</strong><span>IIT Bombay</span></div>
+          </li>
+          <li>
+            <span class="cert-mark">✦</span>
+            <div class="cert-text"><strong>HackerRank Bronze — Python</strong><span>HackerRank</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Education</p>
+        <h2 style="font-size:1.9rem; margin:10px 0 26px;">Foundations</h2>
+        <div class="edu-item">
+          <strong>B.Tech, Computer Science Engineering</strong>
+          <span>Arya College of Engineering, Jaipur · 2022–2026 · CGPA 8.3</span>
+        </div>
+        <div class="edu-item">
+          <strong>Class XII, CBSE</strong>
+          <span>Air Force School, Jaipur · 2022</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / GATE -->
+  <section class="gate" id="contact">
+    <div class="gate-inner wrap">
+      <p class="eyebrow">Enquire Within</p>
+      <h2>Let's talk infrastructure.</h2>
+      <p>Open to IT support and systems administration roles — particularly where reliability, documentation, and public trust matter as much as uptime.</p>
+      <div class="gate-links">
+        <a class="btn" href="mailto:vedendrarajpal17@gmail.com">Email Me</a>
+        <a class="btn" href="tel:+919521809877">Call</a>
+      </div>
+      <div class="contact-grid">
+        <a href="mailto:vedendrarajpal17@gmail.com">vedendrarajpal17@gmail.com</a>
+        <a href="tel:+919521809877">+91 95218 09877</a>
+        <span>Jaipur, India</span>
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Vedendra Raj Pal · vedendra.me
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navlinks = document.getElementById('navlinks');
+  navToggle.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
